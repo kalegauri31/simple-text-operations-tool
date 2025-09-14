@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Operations Tool</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f5f5f5;
+      color: #333;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    }
+    textarea {
+      width: 100%;
+      height: 150px;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #4a90e2;
+      color: white;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #357ABD;
+    }
+    .output {
+      margin-top: 15px;
+      padding: 10px;
+      background: #fafafa;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+    .stats {
+      margin: 10px 0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Text Operations Tool</h2>
+    <textarea id="inputText" placeholder="Type or paste your text here..."></textarea>
+    <br>
+    <button onclick="toUpper()">UPPERCASE</button>
+    <button onclick="toLower()">lowercase</button>
+    <button onclick="clearText()">Clear</button>
+    <div class="stats">
+      <p><b>Total Words:</b> <span id="wordCount">0</span></p>
+      <p><b>Total Characters:</b> <span id="charCount">0</span></p>
+    </div>
+    <div class="output">
+      <h3>Preview:</h3>
+      <p id="outputText"></p>
+    </div>
+  </div>
+
+  <script>
+    const inputText = document.getElementById("inputText");
+    const outputText = document.getElementById("outputText");
+    const wordCount = document.getElementById("wordCount");
+    const charCount = document.getElementById("charCount");
+
+    inputText.addEventListener("input", updateStats);
+
+    function updateStats() {
+      let text = inputText.value;
+      outputText.innerText = text;
+      wordCount.innerText = text.trim().length > 0 ? text.trim().split(/\s+/).length : 0;
+      charCount.innerText = text.length;
+    }
+
+    function toUpper() {
+      inputText.value = inputText.value.toUpperCase();
+      updateStats();
+    }
+
+    function toLower() {
+      inputText.value = inputText.value.toLowerCase();
+      updateStats();
+    }
+
+    function clearText() {
+      inputText.value = "";
+      updateStats();
+    }
+  </script>
+</body>
+</html>
